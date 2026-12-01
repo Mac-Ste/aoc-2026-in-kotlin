@@ -1,20 +1,40 @@
 package com.macste.day1
 
-const val TOP_IDS = 3
+const val NUMBER_OF_IDS = 3
 
-class Day1SimpleSolver: Day1Solver {
+class Day1SimpleSolver(
+    private val numberOfIds: Int = NUMBER_OF_IDS
+): Day1Solver {
 
-    override fun solve(ids: List<Int>): Long {
-        if(ids.size < TOP_IDS)
+    override fun solvePart1(ids: List<Int>): Long {
+        return solve(ids, Direction.TOP)
+    }
+
+    override fun solvePart2(ids: List<Int>): Long {
+        return solve(ids, Direction.BOTTOM)
+    }
+
+    private fun solve(ids: List<Int>, takeFrom: Direction): Long {
+        if(ids.size < numberOfIds)
             throw IllegalArgumentException("Not enough ids!")
 
         var acc = 1L
-        ids.groupBy { it }
+
+        val sortedIds = ids.groupBy { it }
             .map { (key, value) -> key to value.size }
             .sortedByDescending { it.second }
-            .take(TOP_IDS)
-            .forEach { (id, count) -> acc *= id }
+
+        val topIds = when(takeFrom) {
+            Direction.TOP -> sortedIds.take(numberOfIds)
+            Direction.BOTTOM -> sortedIds.takeLast(numberOfIds)
+        }
+
+        topIds.forEach { (id, count) -> acc *= id }
 
         return acc
+    }
+
+    private enum class Direction{
+        TOP, BOTTOM
     }
 }

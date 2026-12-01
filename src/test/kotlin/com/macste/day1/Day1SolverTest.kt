@@ -9,16 +9,30 @@ class Day1SolverTest {
     val fullInput = File("input/day1.txt").readLines().map { it.toInt() }
 
     @Test
-    fun `simple solver solves simple input` () {
+    fun `simple solver solves simple input for part 1` () {
         val day1SimpleSolver = Day1SimpleSolver()
 
-        assertEquals(186276, day1SimpleSolver.solve(simpleInput))
+        assertEquals(186276, day1SimpleSolver.solvePart1(simpleInput))
     }
 
     @Test
-    fun `simple solver solves fullInput`() {
+    fun `simple solver solves full input for part 1`() {
         val day1SimpleSolver = Day1SimpleSolver()
 
-        assertEquals(165807936L, day1SimpleSolver.solve(fullInput))
+        assertEquals(165807936L, day1SimpleSolver.solvePart1(fullInput))
+    }
+
+    @Test
+    fun `simple solver solves simple input for part 2` () {
+        val day1SimpleSolver = Day1SimpleSolver()
+
+        assertEquals(193050, day1SimpleSolver.solvePart2(simpleInput))
+    }
+
+    @Test
+    fun `simple solver solves full input for part 2`() {
+        val day1SimpleSolver = Day1SimpleSolver()
+
+        assertEquals(302342992L, day1SimpleSolver.solvePart2(fullInput))
     }
 }
