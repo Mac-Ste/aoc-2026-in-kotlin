@@ -2,7 +2,7 @@ package com.macste.day1
 
 const val NUMBER_OF_IDS = 3
 
-class Day1SimpleSolver(
+class Day1DefaultSolver(
     private val numberOfIds: Int = NUMBER_OF_IDS
 ): Day1Solver {
 

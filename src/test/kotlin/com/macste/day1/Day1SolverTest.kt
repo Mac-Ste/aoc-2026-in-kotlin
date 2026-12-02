@@ -10,29 +10,29 @@ class Day1SolverTest {
 
     @Test
     fun `simple solver solves simple input for part 1` () {
-        val day1SimpleSolver = Day1SimpleSolver()
+        val day1DefaultSolver = Day1DefaultSolver()
 
-        assertEquals(186276, day1SimpleSolver.solvePart1(simpleInput))
+        assertEquals(186276, day1DefaultSolver.solvePart1(simpleInput))
     }
 
     @Test
     fun `simple solver solves full input for part 1`() {
-        val day1SimpleSolver = Day1SimpleSolver()
+        val day1DefaultSolver = Day1DefaultSolver()
 
-        assertEquals(165807936L, day1SimpleSolver.solvePart1(fullInput))
+        assertEquals(165807936L, day1DefaultSolver.solvePart1(fullInput))
     }
 
     @Test
     fun `simple solver solves simple input for part 2` () {
-        val day1SimpleSolver = Day1SimpleSolver()
+        val day1DefaultSolver = Day1DefaultSolver()
 
-        assertEquals(193050, day1SimpleSolver.solvePart2(simpleInput))
+        assertEquals(193050, day1DefaultSolver.solvePart2(simpleInput))
     }
 
     @Test
     fun `simple solver solves full input for part 2`() {
-        val day1SimpleSolver = Day1SimpleSolver()
+        val day1DefaultSolver = Day1DefaultSolver()
 
-        assertEquals(302342992L, day1SimpleSolver.solvePart2(fullInput))
+        assertEquals(302342992L, day1DefaultSolver.solvePart2(fullInput))
     }
 }
