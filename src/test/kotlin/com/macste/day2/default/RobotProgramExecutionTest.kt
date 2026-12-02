@@ -1,4 +1,4 @@
-package com.macste.day2
+package com.macste.day2.default
 
 import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test

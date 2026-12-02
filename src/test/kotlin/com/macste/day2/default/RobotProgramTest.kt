@@ -1,6 +1,6 @@
-package com.macste.day2
+package com.macste.day2.default
 
-import com.macste.day2.RobotProgram.ProgramInstruction
+import com.macste.day2.default.RobotProgram.ProgramInstruction
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import org.junit.jupiter.api.Test
@@ -22,7 +22,7 @@ class RobotProgramTest {
 
         val robotProgram = RobotProgram(program)
 
-        for(i in program.indices) {
+        for (i in program.indices) {
             val instruction = robotProgram.nextInstruction()
             assertEquals(expectedInstructions[i], instruction)
         }
@@ -43,5 +43,17 @@ class RobotProgramTest {
         val program = "u"
 
         assertNull(RobotProgram(program).nextInstruction())
+    }
+
+    @Test
+    fun `should return correctly sorted program via sortingOrder`() {
+        val programs = mapOf(
+            "rybryb" to "rrbbyy",
+            "vrvbvg" to "rvvvbg"
+            )
+        programs.forEach { (original, expectedSorted) ->
+            assertEquals(expectedSorted, RobotProgram(original).sorted().program )
+        }
+
     }
 }

@@ -1,4 +1,4 @@
-package com.macste.day2
+package com.macste.day2.default
 
 
 class RobotProgramExecution(
